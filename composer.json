@@ -1,0 +1,15 @@
+{
+  "name": "mc-xiaonan/xnchat1817",
+  "authors": [{"name": "MC-xiaonan", "homepage": "https://github.com/MC-xiaonan"}],
+  "homepage": "https://github.com/MC-xiaonan/XNChat1817",
+  "support": {"issues": "https://github.com/MC-xiaonan/XNChat1817/issues", "source": "https://github.com/MC-xiaonan/XNChat1817"},
+  "description": "Device-to-device encrypted ephemeral chat for Flarum 1.8.17",
+  "type": "flarum-extension",
+  "license": "MIT",
+  "require": {"php": "^8.1", "flarum/core": "1.8.17", "ext-json": "*", "ext-openssl": "*", "ext-pdo_mysql": "*"},
+  "require-dev": {"phpunit/phpunit": "^10.5"},
+  "scripts": {"test": "phpunit --bootstrap vendor/autoload.php tests"},
+  "autoload": {"psr-4": {"XN\\Chat\\": "src/"}},
+  "autoload-dev": {"psr-4": {"XN\\Chat\\Tests\\": "tests/"}},
+  "extra": {"flarum-extension": {"title": "XN Chat", "icon": {"name": "fas fa-comments", "backgroundColor": "#3159c7", "color": "#ffffff"}}}
+}

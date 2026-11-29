@@ -1,0 +1,283 @@
+@import "friends.less";
+.XNC-profileQR.Button { background: #08a652; color: #fff; border: 1px solid #079348; border-radius: 8px; font-weight: 700; box-shadow: 0 3px 10px fade(#079348, 22%); padding: 10px 17px; }
+.XNC-profileQR.Button:hover, .XNC-profileQR.Button:focus-visible { background: #078943; color: #fff; }
+.XNC-profileQRSlot { display: inline-block; margin: 8px; }
+.XNC-friendCode { text-align: center; }
+.XNC-friendCodeName { font-size: 22px; font-weight: 700; }
+.XNC-friendCodeImage { display: block; max-width: 100%; height: auto; margin: 12px auto; border-radius: 10px; }
+.XNC-friendCodeHint, .XNC-friendCodeExpiry { font-size: 12px; color: #6a7870; }
+// XN Chat: original wordmark and image/text, three-column conversation workspace.
+// Global call UI is intentionally independent of .XNC-page for incoming calls.
+.XNC-callLaunch { display: flex; gap: 2px; flex-shrink: 0; }
+.XNC-callPanel {
+  position: fixed; right: 24px; bottom: 24px; z-index: 1150;
+  width: 360px; max-width: calc(100vw - 32px); max-height: calc(100dvh - 48px);
+  overflow-y: auto; overscroll-behavior: contain; padding: 20px;
+  border: 1px solid #405349; border-radius: 24px;
+  background: radial-gradient(ellipse at top, #334c40, #1b2823 72%);
+  color: #f4faf6; box-shadow: 0 20px 70px fade(#07120c, 40%);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  box-sizing: border-box;
+  *, *::before, *::after { box-sizing: border-box; }
+  button { font: inherit; cursor: pointer; color: inherit; -webkit-tap-highlight-color: transparent; }
+  button:disabled { opacity: .5; cursor: not-allowed; }
+  button:focus-visible, &:focus-visible { outline: 3px solid #7be7a3; outline-offset: 3px; }
+  h2, p { margin: 0; }
+}
+.XNC-callHeader { display: flex; align-items: center; justify-content: space-between; min-height: 28px; gap: 12px; }
+.XNC-callBrand { font-size: 10px; letter-spacing: 1.6px; color: #b0c5b8; }
+.XNC-callClose { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border: 0; border-radius: 50%; background: #3d5046; }
+.XNC-callIdentity { text-align: center; padding: 20px 0 18px; h2 { font-size: 22px; font-weight: 600; line-height: 1.5; overflow-wrap: anywhere; margin-bottom: 7px; } }
+.XNC-callAvatar { display: flex; align-items: center; justify-content: center; width: 76px; height: 76px; border-radius: 24px; background: #4d715a; color: #d8f0de; font-size: 30px; margin: 0 auto 18px; overflow: hidden; img { width: 100%; height: 100%; object-fit: cover; } }
+.XNC-callStatus { font-size: 13px; color: #c1d1c7; line-height: 1.7; }
+.XNC-callTimer { display: inline-block; margin-top: 9px; font-size: 17px; font-variant-numeric: tabular-nums; color: #a8e8bd; letter-spacing: 1px; }
+.XNC-callVideoStage { position: relative; aspect-ratio: 4 / 3; border-radius: 15px; overflow: hidden; background: #111b16; margin: 4px 0 16px; }
+.XNC-callMedia { display: block; width: 100%; height: 100%; object-fit: cover; background: #111b16; }
+.XNC-callMedia--local { position: absolute; right: 10px; bottom: 10px; width: 28%; height: 38%; border: 1px solid #89a992; border-radius: 10px; transform: scaleX(-1); }
+.XNC-callPanel audio.XNC-callMedia { display: none; }
+.XNC-callVideoWaiting { display: flex; align-items: center; justify-content: center; height: 100%; color: #a0b5a8; font-size: 12px; }
+.XNC-callCameraOff { position: absolute; right: 8px; bottom: 8px; max-width: 45%; padding: 6px; border-radius: 6px; font-size: 10px; color: #f4faf6; background: #33473b; }
+.XNC-callActions { display: flex; justify-content: center; flex-wrap: wrap; gap: 18px; padding: 14px 0 6px; }
+.XNC-callButton { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-width: 70px; min-height: 76px; padding: 12px 8px; border: 1px solid #5a6c61; border-radius: 18px; background: #394d41; font-size: 11px !important; .fas { font-size: 22px; } &:hover:not(:disabled) { background: #4b6253; } &[aria-pressed='true'] { border-color: #d1e9d9; background: #55755e; } }
+.XNC-callButton--danger { background: #b93d48; border-color: #cc5961; &:hover:not(:disabled) { background: #d34956; } }
+.XNC-callButton--accept { background: #0b9750; border-color: #24b766; &:hover:not(:disabled) { background: #0daf5b; } }
+.XNC-callResume { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; border: 1px solid #6b9e7d; border-radius: 10px; background: #345d43; min-height: 42px; padding: 10px; font-size: 12px !important; }
+.XNC-callError { padding: 12px; margin-top: 12px !important; border-radius: 10px; background: #553335; color: #ffd7d6; font-size: 12px; line-height: 1.7; overflow-wrap: anywhere; }
+.XNC-callPrivacy { margin-top: 18px !important; font-size: 10px; text-align: center; color: #a7bcb0; line-height: 1.7; }
+@media (max-width: 767px) {
+  .XNC-callPanel { inset: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; border: 0; border-radius: 0; padding: ~"max(22px, env(safe-area-inset-top))" 24px ~"max(24px, env(safe-area-inset-bottom))"; display: flex; flex-direction: column; }
+  .XNC-callIdentity { padding-top: 36px; }
+  .XNC-callVideoStage { flex: 1 1 auto; min-height: 150px; max-height: 48dvh; }
+  .XNC-callActions { margin-top: auto; padding-top: 24px; }
+  .XNC-callLaunch .XNC-iconButton { width: 32px; height: 36px; font-size: 15px; }
+}
+// Group call additions remain scoped; direct call media layout is unchanged.
+.XNC-groupCallPanel { width: 560px; }
+.XNC-groupCallCount { color: #c1d1c7; font-size: 12px; text-align: center; margin-bottom: 12px !important; }
+.XNC-groupCallGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.XNC-groupCallTile { min-width: 0; border: 1px solid #4b6253; border-radius: 14px; overflow: hidden; background: #24382c; }
+.XNC-groupCallTileMedia { aspect-ratio: 4 / 3; position: relative; background: #111b16; overflow: hidden;
+  .XNC-callMedia--local { position: static; width: 100%; height: 100%; border: 0; border-radius: 0; }
+}
+.XNC-groupCallVisual { height: 100%; }
+.XNC-groupCallAudio { display: none; }
+.XNC-groupCallPlaceholder { display: flex; align-items: center; justify-content: center; height: 100%; color: #c8e5d1; font-size: 36px; background: #314c3b; }
+.XNC-groupCallTileInfo { display: flex; flex-direction: column; gap: 5px; padding: 10px; font-size: 12px; overflow-wrap: anywhere; }
+.XNC-groupCallState { color: #bdd0c3; font-size: 11px; }
+.XNC-groupCallPeerError { color: #ffd7d6; background: #553335; font-size: 11px; padding: 8px 10px; line-height: 1.6; overflow-wrap: anywhere; }
+.XNC-groupCallWarning { font-size: 12px; line-height: 1.8; padding: 10px 12px; border-radius: 10px; background: #f9f0d8; color: #76551b; margin: 12px 0 !important; }
+.XNC-groupCallPanel .XNC-groupCallWarning { background: #51482e; color: #f0deaa; }
+.XNC-groupCallSubtitle { font-size: 13px; color: #66766c; overflow-wrap: anywhere; }
+.XNC-groupCallChoices { max-height: 38dvh; overflow-y: auto; margin: 16px 0; }
+.XNC-groupCallChoice { display: flex; align-items: center; gap: 12px; padding: 10px 4px; border-bottom: 1px solid #e8ebed; cursor: pointer;
+  input { width: 18px; height: 18px; accent-color: #078d48; flex-shrink: 0; }
+  > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+  &:has(input:disabled) { opacity: .6; cursor: not-allowed; }
+}
+@media (max-width: 767px) {
+  .XNC-groupCallPanel { width: 100%; }
+  .XNC-groupCallPanel .XNC-callIdentity { padding: 16px 0; }
+  .XNC-groupCallPanel .XNC-callAvatar { width: 48px; height: 48px; margin-bottom: 8px; font-size: 22px; }
+  .XNC-groupCallGrid { gap: 8px; }
+  .XNC-groupCallTileInfo { padding: 8px; }
+}
+.XNC-page {
+  --xnc-green: #07b75a;
+  --xnc-green-dark: #078d48;
+  --xnc-ink: #222b31;
+  --xnc-muted: #899096;
+  --xnc-line: #e8ebed;
+  color: var(--xnc-ink);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  padding: 26px 24px 32px;
+  background: #f4f6f5;
+  min-height: calc(100vh - 52px);
+  box-sizing: border-box;
+  *, *::before, *::after { box-sizing: border-box; }
+  button, input, textarea { font: inherit; }
+  button { cursor: pointer; }
+  button:disabled { cursor: not-allowed; opacity: .45; }
+  button { -webkit-tap-highlight-color: transparent; }
+  button:focus-visible, input:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
+    outline: 3px solid #078d48;
+    outline-offset: 3px;
+  }
+  h1, h2, h3, p { margin: 0; }
+  button, input, textarea { color: inherit; }
+  input, textarea { min-width: 0; }
+  .fas { line-height: 1; }
+}
+.XNC-shell {
+  display: flex;
+  max-width: 1440px;
+  height: ~"min(820px, calc(100dvh - 110px))";
+  min-height: 540px;
+  margin: 0 auto;
+  border: 1px solid #e0e5e2;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 15px 55px fade(#263b31, 7%), 0 2px 5px fade(#263b31, 3%);
+  background: #fff;
+}
+.XNC-iconButton {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #7d8587;
+  font-size: 17px;
+  transition: background .15s, color .15s;
+  &:hover:not(:disabled) { background: #e8efeb; color: #237447; }
+}
+.XNC-rail {
+  width: 76px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 22px;
+  padding: 28px 10px 22px;
+  background: #eaf0ec;
+  border-right: 1px solid #e0e8e2;
+  .XNC-railActive { color: var(--xnc-green-dark); background: #d7e9dc; width: 46px; height: 46px; font-size: 23px; }
+}
+.XNC-brand {
+  position: relative;
+  font-size: 21px;
+  font-weight: 850;
+  letter-spacing: -1.5px;
+  line-height: 34px;
+  color: #285d40;
+  margin-bottom: 17px;
+}
+.XNC-brandDot { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: var(--xnc-green); top: 0; right: -6px; }
+.XNC-railSpacer { flex: 1; }
+.XNC-railUser .XNC-avatar { width: 35px; height: 35px; border-radius: 11px; font-size: 14px; }
+.XNC-sidebar { width: 300px; flex-shrink: 0; display: flex; flex-direction: column; background: #fafbfa; border-right: 1px solid var(--xnc-line); min-width: 0; }
+.XNC-sidebarHeader { display: flex; align-items: center; justify-content: space-between; padding: 27px 22px 21px; gap: 10px; h1 { font-size: 24px; letter-spacing: -.8px; line-height: 1.5; font-weight: 750; } }
+.XNC-eyebrow { font-size: 10px; font-weight: 600; color: #8d9791; letter-spacing: 1.4px; margin-bottom: 5px; }
+.XNC-totalBadge { display: inline-block; vertical-align: middle; font-size: 11px; letter-spacing: 0; font-weight: 600; color: #548367; background: #e7f1e9; padding: 2px 7px; border-radius: 8px; margin-left: 9px; line-height: 17px; }
+.XNC-newButton { background: #eaf0eb; color: #557d65; width: 33px; height: 33px; border-radius: 9px; font-size: 14px; }
+.XNC-search { margin: 0 20px; display: flex; align-items: center; gap: 9px; background: #edf0ee; border: 1px solid transparent; border-radius: 8px; padding: 0 12px; min-height: 36px; color: #9aa29c; .fas { font-size: 12px; } input { background: transparent; border: 0; box-shadow: none; width: 100%; height: 36px; font-size: 12px; outline-offset: 0; &::placeholder { color: #98a19a; } } &:focus-within { border-color: #9bd4ad; background: #fff; } }
+.XNC-listCaption { display: flex; justify-content: space-between; align-items: center; color: #8e9790; font-size: 11px; padding: 17px 19px 6px 23px; .XNC-iconButton { width: 26px; height: 26px; font-size: 11px; } }
+.XNC-conversationList { overflow-y: auto; flex: 1; padding: 0 10px; }
+.XNC-conversation { width: 100%; border: 0; text-align: left; display: flex; align-items: center; gap: 12px; padding: 15px 12px; border-radius: 10px; background: transparent; margin: 2px 0; &:hover { background: #f0f3f0; } &.is-active { background: #e8f2eb; .XNC-conversationTitle { color: #196e3e; } } }
+.XNC-avatar { position: relative; width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden; border-radius: 13px; background: #dcebe2; color: #54836a; font-size: 18px; font-weight: 650; > img { width: 100%; height: 100%; object-fit: cover; position: absolute; z-index: 1; top: 0; left: 0; } &--group { background: #e3e6f0; color: #7c87a9; font-size: 19px; } }
+.XNC-conversationCopy { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.XNC-conversationTitle { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; font-weight: 600; }
+.XNC-conversationMeta { font-size: 11px; color: #949d97; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.XNC-unread { background: #e06363; color: white; font-size: 10px; border-radius: 9px; min-width: 18px; padding: 2px 5px; text-align: center; }
+.XNC-sidebarFooter { padding: 20px 15px; text-align: center; border-top: 1px solid #edf0ed; font-size: 10px; color: #9aa39d; white-space: nowrap; }
+.XNC-statusDot { display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: #80b693; vertical-align: middle; margin-right: 6px; }
+.XNC-listNotice { padding: 24px 20px; text-align: center; font-size: 12px; color: #8d9890; line-height: 1.8; .fas { font-size: 26px; color: #bbc9bf; margin: 15px 0 6px; } p { margin: 6px 0; } > span:not(.XNC-spinner) { font-size: 11px; } }
+.XNC-main { position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; background: #f5f6f5; }
+.XNC-chatHeader { display: flex; align-items: center; gap: 12px; min-height: 87px; padding: 17px 30px; border-bottom: 1px solid #e9ece9; background: #fbfcfb; .XNC-avatar { width: 38px; height: 38px; border-radius: 11px; font-size: 15px; } }
+.XNC-chatHeading { flex: 1; min-width: 0; h2 { font-size: 16px; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; overflow: hidden; line-height: 1.6; } > span { font-size: 10px; color: #99a099; } }
+.XNC-mobileBack { display: none; }
+.XNC-error { flex-shrink: 0; display: flex; align-items: center; gap: 10px; padding: 7px 18px; font-size: 12px; color: #aa4d37; background: #fff0e8; border-bottom: 1px solid #f4dfd3; > span { flex: 1; overflow-wrap: anywhere; } .XNC-iconButton { width: 30px; height: 30px; color: inherit; font-size: 12px; } }
+.XNC-messages { flex: 1; overflow-y: auto; overscroll-behavior: contain; min-height: 0; padding: 0 32px 24px; scroll-behavior: auto; }
+.XNC-historyNotice { text-align: center; margin: 18px 0 28px; font-size: 10px; color: #a2aaa4; .fas { margin-right: 6px; font-size: 9px; } }
+.XNC-day { text-align: center; margin: 23px 0; span { display: inline-block; background: #e9ece9; padding: 4px 10px; border-radius: 6px; font-size: 10px; color: #969e98; } }
+.XNC-message { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 21px; .XNC-avatar { width: 35px; height: 35px; border-radius: 10px; font-size: 14px; } }
+.XNC-messageBody { max-width: ~"min(76%, 560px)"; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
+.XNC-sender { display: block; font-size: 10px; color: #939e97; margin: 0 0 5px 2px; }
+.XNC-bubble { position: relative; background: #fff; border: 1px solid #e9ece9; padding: 11px 14px; line-height: 1.75; font-size: 13px; border-radius: 3px 12px 12px 12px; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; box-shadow: 0 1px 2px fade(#163c27, 2%); }
+.XNC-messageMeta { display: flex; align-items: center; gap: 7px; color: #a3aba5; font-size: 9px; padding: 5px 2px 0; .XNC-failed { color: #c85146; } }
+.XNC-message.is-own { flex-direction: row-reverse; .XNC-messageBody { align-items: flex-end; } .XNC-bubble { background: #b2e9c4; border-color: #a6dfb8; color: #224e33; border-radius: 12px 3px 12px 12px; } }
+.XNC-chatEmpty { margin: 70px auto; text-align: center; color: #98a39a; .fas { font-size: 35px; color: #cbd9cf; } p { font-size: 14px; margin: 17px 0 7px; } span { font-size: 11px; } }
+.XNC-composer { background: #fff; border-top: 1px solid var(--xnc-line); padding: 17px 26px 18px; flex-shrink: 0; textarea { display: block; width: 100%; min-height: 70px; max-height: 180px; resize: vertical; padding: 9px 0; border: 0; background: transparent; box-shadow: none; line-height: 1.7; font-size: 13px; &::placeholder { color: #b1b7b2; } &:focus-visible { outline-offset: 2px; } } }
+.XNC-composerLabel { display: flex; align-items: center; gap: 7px; font-size: 10px; color: #85958a; .fas { font-size: 11px; } }
+.XNC-composerScope { margin-left: auto; font-size: 10px; color: #b1b7b2; }
+.XNC-composerBottom { display: flex; align-items: center; justify-content: space-between; gap: 10px; > span { font-size: 10px; color: #a7afa9; } }
+.XNC-primary, .XNC-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid transparent; border-radius: 7px; font-weight: 600; font-size: 12px; min-height: 36px; padding: 8px 17px; line-height: 1.4; transition: background .15s; }
+.XNC-primary { background: var(--xnc-green); color: #fff !important; &:hover:not(:disabled) { background: var(--xnc-green-dark); } }
+.XNC-secondary { color: #5e7567; border-color: #e1e9e3; background: #f5f8f5; &:hover:not(:disabled) { background: #e8f0e9; } }
+.XNC-send { min-width: 88px; .fas { font-size: 10px; } }
+.XNC-imagePicker { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 10px; > span { color: #89978e; font-size: 10px; } .XNC-secondary { min-height: 30px; padding: 5px 10px; font-size: 11px; } }
+.XNC-pendingImage { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 10px; padding: 10px; margin-top: 10px; border: 1px solid #e0e9e2; border-radius: 8px; background: #f7faf7; > img { width: 62px; height: 62px; border-radius: 5px; object-fit: contain; background: #e7ede8; } > .XNC-primary { align-self: flex-end; } }
+.XNC-pendingImageDetails { flex: 1; min-width: 120px; font-size: 10px; color: #7d8b81; > span { display: block; } p { line-height: 1.6; margin-top: 4px; } }
+.XNC-pendingImageName { overflow-wrap: anywhere; color: #4d6655; font-size: 11px; }
+.XNC-originalOption { display: flex; align-items: center; gap: 6px; margin: 5px 0; font-size: 12px; input { margin: 0; } }
+.XNC-imageBusy { font-size: 11px; color: #60816b; margin-top: 8px !important; }
+.XNC-imageMessage { max-width: 100%; padding: 7px; border: 1px solid #e1e8e2; border-radius: 10px; background: #fff; }
+.XNC-imagePreview { display: block; padding: 0; border: 0; border-radius: 6px; overflow: hidden; background: #edf2ee; max-width: 100%; img { display: block; width: auto; height: auto; max-width: 100%; max-height: 240px; object-fit: contain; } }
+.XNC-imageCaption { display: block; font-size: 10px; color: #829087; margin-top: 6px; }
+.XNC-imageStatus { display: block; padding: 16px; font-size: 12px; color: #8a766c; overflow-wrap: anywhere; }
+.XNC-imageBackdrop { z-index: 1110; background: fade(#0e1b13, 75%); }
+.XNC-imageViewer { display: flex; flex-direction: column; width: max-content; max-width: 100%; max-height: calc(100dvh - 40px); background: #fff; padding: 16px; border-radius: 12px; overflow: auto; }
+.XNC-imageViewerHeader { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-bottom: 10px; h2 { font-size: 16px; } }
+.XNC-viewerImage { display: block; flex: 0 1 auto; min-height: 0; width: auto; height: auto; max-width: ~"min(960px, calc(100vw - 72px))"; max-height: calc(100dvh - 220px); object-fit: contain; align-self: center; }
+.XNC-imageViewerFooter { padding-top: 12px; font-size: 12px; color: #7d8b81; .XNC-modalError { max-width: 700px; } }
+.XNC-welcome { display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: center; padding: 40px; text-align: center; background: radial-gradient(ellipse at 50% 40%, #f0f7f1, #f7f8f7 60%); .XNC-eyebrow { margin-top: 30px; font-size: 9px; color: #8aa594; letter-spacing: 2.5px; } h2 { font-size: 22px; font-weight: 550; letter-spacing: .5px; margin: 12px 0 14px; color: #4a6654; line-height: 1.6; } p { color: #9aa69d; font-size: 12px; line-height: 1.8; margin-bottom: 28px; } .XNC-primary { min-width: 135px; } }
+.XNC-shell--guest .XNC-welcome { width: 100%; h1 { font-size: 22px; font-weight: 550; letter-spacing: .5px; margin: 12px 0 14px; color: #4a6654; line-height: 1.6; } .XNC-welcomeNote { max-width: 520px; } }
+.XNC-welcomeMark { position: relative; display: flex; align-items: center; justify-content: center; width: 95px; height: 95px; border-radius: 28px; background: #e3efe5; color: #77a487; box-shadow: 0 14px 35px fade(#5c9772, 9%); span { font-size: 35px; font-weight: 800; letter-spacing: -3px; } i { position: absolute; width: 12px; height: 12px; border-radius: 50%; background: #72bd8c; right: 15px; top: 15px; border: 3px solid #e3efe5; } }
+.XNC-welcomeNote { font-size: 10px; color: #a9b3ab; margin-top: 55px; line-height: 1.8; .fas { margin-right: 5px; } }
+.XNC-settings { position: absolute; top: 0; right: 0; bottom: 0; width: 330px; max-width: 100%; z-index: 5; background: #fff; border-left: 1px solid #e4ebe5; box-shadow: -12px 0 38px fade(#233d2e, 7%); display: flex; flex-direction: column; > header { display: flex; align-items: center; justify-content: space-between; padding: 21px 20px; border-bottom: 1px solid var(--xnc-line); min-height: 87px; h2 { font-size: 15px; font-weight: 650; } } }
+.XNC-settingsScroll { flex: 1; overflow: auto; padding: 0 22px 20px; }
+.XNC-settingSection { padding: 23px 0; border-bottom: 1px solid #edf0ed; &:last-child { border: 0; } h3 { font-size: 13px; font-weight: 650; margin-bottom: 14px; } }
+.XNC-help { color: #939e96; font-size: 11px; line-height: 1.9; margin: 8px 0 12px; }
+.XNC-settingAction { width: 100%; display: flex; align-items: center; gap: 11px; border: 0; background: transparent; padding: 12px 3px; text-align: left; font-size: 12px; color: #617868; border-radius: 6px; &:hover { background: #f3f6f3; } .fa-chevron-right { margin-left: auto; font-size: 9px; color: #b1bbb4; } }
+.XNC-danger { color: #c56c63; }
+.XNC-fullWidth { width: 100%; }
+.XNC-fileInput { display: none; }
+.XNC-storageStatus { display: flex; gap: 8px; align-items: center; color: #708d78; font-size: 11px; margin: 16px 0; }
+.XNC-member { display: flex; gap: 9px; align-items: center; padding: 8px 0; .XNC-avatar { width: 30px; height: 30px; font-size: 12px; border-radius: 8px; } .XNC-iconButton { width: 28px; height: 28px; font-size: 10px; } }
+.XNC-memberList { max-height: 250px; overflow-y: auto; margin-bottom: 12px; }
+.XNC-memberName { flex: 1; font-size: 12px; min-width: 0; overflow-wrap: anywhere; }
+.XNC-owner { font-size: 9px; color: #82988a; background: #edf3ef; padding: 2px 5px; border-radius: 4px; }
+.XNC-rename { margin-bottom: 15px; label { font-size: 10px; display: block; margin-bottom: 5px; color: #929f96; } input { width: 100%; padding: 9px 10px; border: 1px solid #e0e7e1; background: #fafcfb; border-radius: 6px; font-size: 12px; margin-bottom: 8px; } }
+.XNC-modalBackdrop { position: fixed; inset: 0; z-index: 1100; display: flex; align-items: center; justify-content: center; padding: 20px; background: fade(#17271e, 35%); backdrop-filter: blur(4px); }
+.XNC-modal { background: #fff; width: 440px; max-width: 100%; max-height: calc(100dvh - 40px); overflow-y: auto; border-radius: 18px; padding: 27px; box-shadow: 0 25px 100px fade(#173b25, 20%); }
+.XNC-modalHeader { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; h2 { font-size: 20px; line-height: 1.6; font-weight: 650; } .XNC-eyebrow { color: #83a38c; font-size: 9px; letter-spacing: 2px; } }
+.XNC-typePicker { display: flex; background: #f0f4f1; padding: 4px; border-radius: 9px; gap: 4px; margin-bottom: 20px; button { flex: 1; border: 0; border-radius: 6px; padding: 9px 10px; color: #8b9c90; background: transparent; font-size: 12px; .fas { margin-right: 7px; } &.is-active { background: #fff; box-shadow: 0 2px 5px fade(#264331, 5%); color: #388454; } } }
+.XNC-field { display: block; margin-bottom: 16px; > span { display: block; font-size: 11px; color: #7d9183; margin-bottom: 8px; } > input { border: 1px solid #e2e8e3; width: 100%; padding: 10px 12px; border-radius: 7px; background: #fafcfb; font-size: 12px; } .XNC-search { margin: 0; min-height: 40px; input { height: 40px; } } }
+.XNC-userResults { min-height: 120px; max-height: 250px; overflow-y: auto; margin-top: 8px; }
+.XNC-userResult { display: flex; width: 100%; gap: 10px; align-items: center; padding: 10px 7px; background: none; border: 0; border-radius: 7px; font-size: 13px; text-align: left; &:hover { background: #f4f8f4; } > span:nth-child(2) { flex: 1; overflow-wrap: anywhere; } .XNC-avatar { width: 35px; height: 35px; border-radius: 10px; font-size: 13px; } }
+.XNC-check { width: 18px; height: 18px; border-radius: 50%; border: 1px solid #dce5de; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 9px; &.is-checked { background: var(--xnc-green); border-color: var(--xnc-green); } }
+.XNC-chosen { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; button { border: 0; border-radius: 6px; padding: 6px 9px; font-size: 10px; background: #edf5ee; color: #59916b; .fas { margin-left: 7px; font-size: 8px; } } }
+.XNC-searchHint { text-align: center; padding: 25px 10px; color: #b6c5bb; font-size: 26px; p { font-size: 11px; color: #9daea3; margin-top: 13px; } }
+.XNC-modalFooter { display: flex; gap: 9px; align-items: center; border-top: 1px solid #edf0ed; padding-top: 20px; margin-top: 15px; > span { margin: 0 auto 0 0; } }
+.XNC-modalError { color: #b6584d; font-size: 11px; line-height: 1.7; padding-top: 12px; overflow-wrap: anywhere; }
+.XNC-spinner { display: inline-block; width: 13px; height: 13px; border: 2px solid #d9e7dd; border-top-color: #3d9b60; border-radius: 50%; vertical-align: middle; margin-right: 7px; animation: xnc-spin .8s linear infinite; }
+@keyframes xnc-spin { to { transform: rotate(360deg); } }
+@media (min-width: 1600px) { .XNC-page { padding-top: 40px; } .XNC-shell { height: ~"min(870px, calc(100dvh - 140px))"; } }
+@media (max-width: 1100px) { .XNC-page { padding: 16px; } .XNC-shell { height: calc(100dvh - 85px); border-radius: 12px; } .XNC-sidebar { width: 265px; } .XNC-rail { width: 64px; } .XNC-sidebarHeader { padding-left: 19px; padding-right: 18px; } .XNC-chatHeader { padding-left: 23px; padding-right: 20px; } .XNC-messages { padding-left: 23px; padding-right: 23px; } .XNC-welcome h2 { font-size: 19px; } }
+@media (max-width: 767px) {
+  .XNC-page { padding: 0; min-height: calc(100dvh - 52px); }
+  .XNC-shell { border-radius: 0; border: 0; height: calc(100dvh - 52px); min-height: 420px; box-shadow: none; }
+  .XNC-rail { width: 60px; padding: 25px 8px 20px; gap: 20px; }
+  .XNC-sidebar { width: auto; flex: 1; border: 0; }
+  .XNC-sidebarHeader { padding-top: 26px; }
+  .XNC-conversation { padding-top: 16px; padding-bottom: 16px; }
+  .XNC-main { position: absolute; inset: 0 0 0 60px; display: none; z-index: 3; }
+  .XNC-shell { position: relative; }
+  .XNC-page--conversation {
+    .XNC-rail, .XNC-sidebar { display: none; }
+    .XNC-main { display: flex; position: relative; inset: auto; }
+  }
+  .XNC-main:has(> .XNC-settings) { display: flex; }
+  .XNC-mobileBack { display: inline-flex; width: 32px; margin-left: -9px; }
+  .XNC-chatHeader { min-height: 73px; padding: 13px 17px; gap: 8px; .XNC-avatar { width: 34px; height: 34px; } }
+  .XNC-chatHeading h2 { font-size: 15px; }
+  .XNC-chatHeading > span { font-size: 9px; }
+  .XNC-messages { padding: 0 15px 16px; }
+  .XNC-historyNotice { font-size: 9px; margin: 14px 0 20px; }
+  .XNC-messageBody { max-width: 78%; }
+  .XNC-message { gap: 8px; .XNC-avatar { width: 31px; height: 31px; font-size: 12px; } }
+  .XNC-bubble { font-size: 13px; padding: 9px 12px; }
+  .XNC-composer { padding: 12px 16px ~"max(13px, env(safe-area-inset-bottom))"; textarea { min-height: 58px; max-height: 120px; font-size: 16px; } }
+  .XNC-composerBottom > span { font-size: 9px; }
+  .XNC-composerScope { font-size: 9px; }
+  .XNC-settings { width: 100%; > header { min-height: 73px; } }
+  .XNC-modalBackdrop { padding: 14px; }
+  .XNC-modal { border-radius: 14px; padding: 22px; max-height: calc(100dvh - 28px); }
+  .XNC-modal input { font-size: 16px; }
+  .XNC-modalFooter { gap: 7px; .XNC-primary, .XNC-secondary { padding-left: 12px; padding-right: 12px; } }
+}
+@media (prefers-reduced-motion: reduce) { .XNC-page *, .XNC-page *::before, .XNC-page *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }

@@ -1,0 +1,7 @@
+xn-chat:
+  admin:
+    permissions:
+      use: Use encrypted chat
+  forum:
+    title: Encrypted chat
+    unavailable: Chat is unavailable for this account.

@@ -1,0 +1,22 @@
+{
+  "name": "flarum-xn-chat-workspace",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node tests/run.mjs",
+    "validate": "node scripts/validate.mjs"
+  },
+  "devDependencies": {
+    "fake-indexeddb": "6.2.5",
+    "flarum-webpack-config": "2.0.2",
+    "less": "4.2.2",
+    "php-parser": "3.2.5",
+    "terser-webpack-plugin": "5.3.16",
+    "webpack": "5.104.1",
+    "webpack-cli": "6.0.1"
+  },
+  "dependencies": {
+    "qrcode": "1.5.4"
+  }
+}

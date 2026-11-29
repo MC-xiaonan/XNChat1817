@@ -1,0 +1,1 @@
+(()=>{"use strict";const a=flarum.core.compat["admin/app"];a.initializers.add("mc-xiaonan-xnchat1817",function(){a.extensionData.for("mc-xiaonan-xnchat1817").registerPermission({icon:"fas fa-comment-dots",label:"使用私聊和群聊",permission:"xnChat.use"},"start")})})(),module.exports={};

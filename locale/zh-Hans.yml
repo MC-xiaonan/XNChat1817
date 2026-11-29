@@ -1,0 +1,7 @@
+xn-chat:
+  admin:
+    permissions:
+      use: 使用端到端加密聊天
+  forum:
+    title: 加密聊天
+    unavailable: 此账户无法使用聊天。
